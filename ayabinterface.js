@@ -1,5 +1,7 @@
 // ============================================================
 //  AYAB Web Serial Interface (API v6)
+//  this is some ugly shit. ai generated mess with some 2-3 hours of debugging on top of it.
+//  but it works. for now.
 // ============================================================
 
 class SLIPDecoder {

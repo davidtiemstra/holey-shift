@@ -3,11 +3,77 @@ html, body {
   padding: 0;
   background-color: black;
   color:white;
-  font-family: monospace;
+  font-family: 'CenturySchoolbookBT-Monospace', monospace;
+  cursor:default;
+}
+
+.inputField {
+  border-style:solid;
+  border-width: 1px;
+  background-color: black;
+  font-size: small;
+  margin: 0;
+  color: white;
+  min-width: 90px;
+  cursor:text;
+}
+
+.buttons {
+  display:flex;
+  font-size: small;
+  margin: 0;
+}
+
+.button {
+  max-width: fit-content;
+  border-style:solid;
+  border-width: 1px;
+  background-color: black;
+}
+
+.buttonActive {
+  color: white;
+  cursor: pointer;
+}
+
+.buttonActive:hover {
+  background-color: white;
+  color: black;
+}
+
+.buttonInactive {
+  stroke: grey;
+  color: grey;
+  cursor: default;
+}
+
+#metadata {
+  font-size: small;
+  margin-left: 5px;
+  margin-top: 5px;
+  margin-right: auto;
+  white-space: pre;
+  position:absolute;
 }
 
 #knitting {
+  margin-top: 5;
   margin-left: auto;
   margin-right: auto;
   max-width: fit-content;
+  max-width: fit-content;
+  font-size:large;
 }
+
+#currentRow{
+  cursor:default;
+}
+
+#oldRows {
+  color:gray;
+}
+
+
+/* .needle {
+  padding: 2px;
+} */

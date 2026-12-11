@@ -7,14 +7,42 @@
   </head>
   <body>
     <main>
-        Holey shift. By David Tiemstra.
+      <div id="metadata">
+Holey Shift. <span style="color:grey">By David Tiemstra.</span>
+
+
+Machine connected: <span id="machineConnected">No</span>.
+Machine ready:     <span id="machineReady">No</span>.
+
+<div class="button buttonActive" id="initializeMachineButton" onclick="initializeMachine()">initialize machine</div>
+
+Left needle:    <span class="inputField" id="leftNeedleInput" onclick="selectNeedleInput('left')"  >      </span>
+Right needle:   <span class="inputField" id="rightNeedleInput" onclick="selectNeedleInput('right')">      </span>
+
+<div class="button buttonActive" onclick="resetNeedlecount()">reset needle count</div>
+      </div>
+      <br><br>
+
+      
+      <div id="knitting">
+        <div class="buttons">
+          <div class="button buttonInactive" id="sendCurrentRowButton" onclick="sendCurrentRow()">send current row to machine</div>
+          &nbsp;
+          <div class="button buttonInactive" id="knitRowsButton" onclick="knitRows()">knit 2 rows</div>
+        </div>
+
+        <br><br>
+        
+        <div id="currentRow"></div>
+        <div id="oldRows"></div>
+<!-- 
+        <div id="arrows">
+            ←   →
+        </div> -->
+      </div>
+      
     </main>
-    <div id="knitting">ooo</div>
-    <div id="arrows">
-        ←   →
-    </div>
-    <button onclick="initializeMachine()">initialize machine</button>
-    <button onclick="knitCurrentRow()">knit current row</button>
+
 
 
     <script src="holeyshift.js"></script>
