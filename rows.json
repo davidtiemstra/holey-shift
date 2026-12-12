@@ -2,7 +2,8 @@
     {
         "state": ["s", "s", "s", "s", "e", "d", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
         "playerPos": 3,
-        "initSteps": []
+        "initSteps": [],
+        "description": "first puzzle. just singles let them figure out the interaction"
     },
     {
         "state": ["s", "s", "e", "d", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],

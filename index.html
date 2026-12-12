@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <script src="ayabinterface.js"></script>
+    <script src="wavetable.js"></script>
     <link rel="stylesheet" type="text/css" href="style.css">
     <meta charset="utf-8" />
   </head>
@@ -33,15 +34,17 @@ Right needle:   <span class="inputField" id="rightNeedleInput" onclick="selectNe
         <div style="min-width: 300px; width: 50%;"></div>
         <div id="knitting">
           <div class="buttons">
-            <span class="button buttonInactive" id="leftButton" onclick="movePlayer(-1)">left (left arrow)</span>
+            <span class="button buttonInactive" id="leftButton" onclick="movePlayer(-1)">left (←)</span>
             &nbsp;
-            <span class="button buttonInactive" id="rightButton" onclick="movePlayer(1)">right (right arrow)</span>
+            <span class="button buttonInactive" id="rightButton" onclick="movePlayer(1)">right (→)</span>
             <br><br>
             <span class="button buttonInactive" id="carryStitchButton" onclick="carryStitch()">carry stitch (z)</span>
             &nbsp;
-            <span class="button buttonInactive" id="knitRowsButton" onclick="knitRows()">knit 2 rows & end turn (x)</span>
+            <span class="button buttonInactive" id="knitRowsButton" onclick="knitRows()">end turn (x)</span>
           </div>
 
+          <br>
+          <span id="uiText">initialize machine...</span>
           <br><br>
           
           <div id="playheadRow"></div>

@@ -86,6 +86,11 @@ html, body {
   color:gray;
 }
 
+#uiText {
+  color:lightgray;
+  font-size: small;
+}
+
 
 /* make the selection red bc i think its prettyyy */
 *::selection {
