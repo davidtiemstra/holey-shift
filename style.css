@@ -3,7 +3,7 @@ html, body {
   padding: 0;
   background-color: black;
   color:white;
-  font-family: 'CenturySchoolbookBT-Monospace', monospace;
+  font-family: 'CenturySchoolbookBT-Monospace', 'Consolas', monospace;
   cursor:default;
 }
 
@@ -19,7 +19,6 @@ html, body {
 }
 
 .buttons {
-  display:flex;
   font-size: small;
   margin: 0;
 }
@@ -47,6 +46,16 @@ html, body {
   cursor: default;
 }
 
+.needleLocked {
+  background-color: black;
+  color: white;
+}
+
+.needleLoose {
+  background-color: white;
+  color:grey;
+}
+
 #metadata {
   font-size: small;
   margin-left: 5px;
@@ -58,15 +67,19 @@ html, body {
 
 #knitting {
   margin-top: 5;
-  margin-left: auto;
-  margin-right: auto;
-  max-width: fit-content;
-  max-width: fit-content;
-  font-size:large;
+  /* margin-left: auto;
+  margin-right: auto; */
+  min-width: fit-content;
+  font-size:larger;
+}
+
+#playheadRow {
+  white-space: pre;
 }
 
 #currentRow{
   cursor:default;
+  color:grey;
 }
 
 #oldRows {
@@ -74,6 +87,16 @@ html, body {
 }
 
 
-/* .needle {
-  padding: 2px;
-} */
+/* make the selection red bc i think its prettyyy */
+*::selection {
+  background: #cc0000;
+  color: #ffffff;
+}
+*::-moz-selection {
+  background: #cc0000;
+  color: #ffffff;
+}
+*::-webkit-selection {
+  background: #cc0000;
+  color: #ffffff;
+}

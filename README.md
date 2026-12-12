@@ -10,3 +10,7 @@ Playing requires:
 - a USB serial connection
 
 It is recommended to familiarize yourself with the basic functionality of the machine and the lace carriage before attempting to play the game.
+
+---
+
+AI disclaimer: ayabinterface.js contains AI generated code for the serial protocol. All other code is human written.

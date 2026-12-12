@@ -1,0 +1,12 @@
+[
+    {
+        "state": ["s", "s", "s", "s", "e", "d", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        "playerPos": 3,
+        "initSteps": []
+    },
+    {
+        "state": ["s", "s", "e", "d", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        "playerPos": 3,
+        "initSteps": []
+    }
+]
