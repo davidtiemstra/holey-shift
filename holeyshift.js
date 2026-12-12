@@ -16,7 +16,7 @@ let needleInputs = {
     "right": rightNeedle.toString()
 }
 
-const NO_MACHINE_MODE = true;
+const NO_MACHINE_MODE = false;
 
 const NEEDLEBED = 200
 let startNeedle = 99 - leftNeedle
@@ -61,7 +61,7 @@ let player = {
     dir: 1 // facing right
 }
 
-let ctx, osc;
+let ctx, osc, wave;
 
 const ayab = new AYABInterface();
 
@@ -131,39 +131,27 @@ function initGame(json){
 function initializeAudio(){
     ctx = new (window.AudioContext || window.webkitAudioContext)();
  
-    // wavetable?? whatever
-    const wave = new PeriodicWave(ctx, {
-        real: wavetable.real,
-        imag: wavetable.imag,
-    });
-
-    playSweep(wave, 1, 0.1, 0.5)
-
-    // const filter = ctx.createBiquadFilter();
-    // // 'lowpass' | 'highpass' | 'bandpass' | 'lowshelf' | 'highshelf' | 'peaking' | 'notch' | 'allpass'
-    // filter.type = "highpass";
-    // filter.frequency.value = 1000;
-    // filter.Q.value = 1; 
-
+    // wavetables:
+    // buzzyTable
+    // dissonantTable
+    // bahTable
+    // oohTable
+    // popTable
     
-    // // Delay
-    // const delay = ctx.createDelay(5.0); // max delay in seconds
-    // delay.delayTime.value = 0.3;
-
-    // // Oscillator
-    // osc = ctx.createOscillator(); // instantiate an oscillator
-    // osc.type = 'sine'; // this is the default - also square, sawtooth, triangle
-    // osc.frequency.value = 1440; // Hz
-    // osc.connect(ctx.destination); // connect it to the destination
-    // osc.start(); // start the oscillator
-    // osc.stop(ctx.currentTime + 0.2); // stop 2 seconds after the current time
-
+    popWave = new PeriodicWave(ctx, {
+        real: popTable.real,
+        imag: popTable.imag,
+    });
+    oohWave = new PeriodicWave(ctx, {
+        real: oohTable.real,
+        imag: oohTable.imag,
+    });
+    
 }
 
-const sweepLength = 2;
-function playSweep(wave, time, attackTime, releaseTime) {
+function playSweep(wave, freq, time, sweepLength,  attackTime, releaseTime) {
   const osc = new OscillatorNode(ctx, {
-    frequency: 380,
+    frequency: freq,
     type: "custom",
     periodicWave: wave,
   });
@@ -182,6 +170,10 @@ function playSweep(wave, time, attackTime, releaseTime) {
 async function initializeMachine() {
     if(ayab.machineReady) return;
 
+    // turn on audio
+    ctx.resume();
+    
+
     if(NO_MACHINE_MODE){
         document.getElementById("machineConnected").innerHTML = "Yes"
         document.getElementById("machineReady").innerHTML = "Yes";
@@ -191,6 +183,7 @@ async function initializeMachine() {
         updateHTML();
         return;
     }
+
 
     // 1. Connect to serial port
     await ayab.connect();
@@ -232,7 +225,9 @@ async function sendRow(row, isLast = false) {
     // this should only do machine communication stuff.
 
     console.log("sending machine string: ", machineString)
-    // >>>> INSERT OPERATOR SOUND COMMAND
+    playSweep(oohWave, 260, ctx.currentTime, 0.2, 0.02, 0.05)
+    playSweep(oohWave, 290, ctx.currentTime + 0.3, 0.3, 0.02, 0.05)
+
     if(NO_MACHINE_MODE) {
         resetMachineString();
         return;
@@ -264,33 +259,41 @@ async function sendRow(row, isLast = false) {
     laceCarriageLeft = !laceCarriageLeft;
     
     resetMachineString();
+    playSweep(oohWave, 290, ctx.currentTime + 0.3, 0.5, 0.02, 0.05)
 
     toggleWaitingForMachine(false);
 }
 
-function knitRows(){
+async function knitRows(){
     if( waitingForMachine ) return;
     
-    lockInStitches();
-    updateHTML();
 
     // lace carriage always has to be on the left at the end.
     // not proud of this but im in a hurry.
     if(!laceCarriageLeft && rowState.filter(n => n.length>1).length > 0){
-        sendRow(machineString);
-        sendRow(machineString);
-        sendRow(machineString);
+        console.log("do 3")
+        await sendRow(machineString);
+        await sendRow(machineString);
+        await sendRow(machineString);
     } else if(!laceCarriageLeft){
-        sendRow(machineString);
+        console.log("do 1")
+        await sendRow(machineString);
     } else {
-        sendRow(machineString);
-        sendRow(machineString);
+        console.log("do 2");
+        await sendRow(machineString);
+        await sendRow(machineString);
     }
+    
+    lockInStitches();
+    updateHTML();
 
     toggleWaitingForMachine(true);
 
     console.log("knit twice with regular carriage. should play a little beep.")
+    
     // >>>>> INSERT PLAY SOUND FOR OPERATOR HERE
+    playSweep(oohWave, 220, ctx.currentTime, 1.1, 0.3, 0.4);
+
     setTimeout(() => {
         toggleWaitingForMachine(false);
         progressLevel();
@@ -310,7 +313,7 @@ function resetMachineString(){
     machineString = "".padStart(LEVEL_COUNT, "0");
 }
 
-function loadRow(row){
+async function loadRow(row){
     // load level state.  adjust empty needle padding at the edges to match previous row position.
     console.log(LEVEL_COUNT, PUZZLE_ROWS[row].state.length , firstActiveNeedle)
     rowState = Array(firstActiveNeedle).fill("e")
@@ -323,7 +326,7 @@ function loadRow(row){
     // run knitting code to sync machine:
     if(!NO_MACHINE_MODE){
         for(let step of PUZZLE_ROWS[row].initSteps){
-            sendRow(step.padStart(firstActiveNeedle + step.length, INA_NDL).padEnd(LEVEL_COUNT, INA_NDL));
+            await sendRow(step.padStart(firstActiveNeedle + step.length, INA_NDL).padEnd(LEVEL_COUNT, INA_NDL));
         }
     }
 
@@ -366,7 +369,11 @@ function toggleWaitingForMachine(waiting){
         b.className = `button ${waiting ? "buttonInactive" : "buttonActive"}`;
     }
     currentRow.style.color = waiting ? "grey" : "white"
-    uiText.innerHTML = "waiting for machine..."
+    if(waiting){
+        uiText.innerHTML = "waiting for machine..."
+    } else {
+        defaultUiText();
+    }
 }
 
 function selectNeedleInput(needle){

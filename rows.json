@@ -1,13 +1,37 @@
 [
     {
-        "state": ["s", "s", "s", "s", "e", "d", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        "state": ["s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
         "playerPos": 3,
         "initSteps": [],
         "description": "first puzzle. just singles let them figure out the interaction"
     },
     {
-        "state": ["s", "s", "e", "d", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
-        "playerPos": 3,
+        "state": ["s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        "playerPos": 1,
         "initSteps": []
+    },
+    {
+        "state": ["s", "s", "s", "s", "s", "d", "e", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        "playerPos": 9,
+        "initSteps": [
+            "000000100000000000",
+            "000000000000000000"
+        ]
+    },
+    {
+        "state": ["s", "s", "s", "s", "s", "d", "e", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s"],
+        "playerPos": 2,
+        "initSteps": [
+            "00000010000000000",
+            "00000000000000000"
+        ]
+    },
+    {
+        "state": ["s", "s", "s", "s", "s", "s", "s", "s", "s", "d", "e", "s", "s", "s", "s", "s", "s", "s"],
+        "playerPos": 3,
+        "initSteps": [
+            "00000000001000000",
+            "00000000000000000"
+        ]
     }
 ]
