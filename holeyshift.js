@@ -370,7 +370,7 @@ function toggleWaitingForMachine(waiting){
     }
     currentRow.style.color = waiting ? "grey" : "white"
     if(waiting){
-        uiText.innerHTML = "waiting for machine..."
+        uiText.innerHTML = "waiting for machine...<br>"
     } else {
         defaultUiText();
     }
